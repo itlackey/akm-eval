@@ -9,6 +9,7 @@ export default defineConfig({
   workers: 1,
   forbidOnly: !!process.env.CI,
   timeout: 30000,
+  expect: { timeout: 15000 }, // Restoring a saved view re-renders the full ledger, which takes longer than the 5 s default.
   reporter: 'list',
   outputDir: '../../../.browser-results',
   use: {

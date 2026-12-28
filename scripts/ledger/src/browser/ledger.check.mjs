@@ -559,7 +559,8 @@ test('column and sort links handle metric keys, browser history and touch contro
   await page.goto('./?column=&sort='); await expect(page.locator('#view')).toHaveValue('custom');
   expect(await visible(page)).toEqual(['sources']); await expect(page.locator('#sort-status')).toHaveText('');
   await page.goto('./?column=removed-column&sort=removed-column:asc'); await expect(page.locator('#view')).toHaveValue('compare');
-  expect(new URL(page.url()).searchParams.has('column')).toBe(false); expect(new URL(page.url()).searchParams.has('sort')).toBe(false);
+  // `compare` is also the menu's default, so wait for the page to clean the URL.
+  await expect.poll(() => new URL(page.url()).searchParams.has('column')).toBe(false); expect(new URL(page.url()).searchParams.has('sort')).toBe(false);
 });
 
 
