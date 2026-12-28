@@ -81,7 +81,7 @@ The output tokens of Glimmer and `qwen4low` include their low-effort reasoning. 
 
 ## Limits
 
-These are labeled public and synthetic cases, not a sample of anyone's real bundle. The [Inkling 2 Mini round](../b70-inkling2-mini-2026-11-24/README.md) used another card, server and AKM version, so it is not a matched comparison. Retrieval-only evals do not measure these models and were not run.
+These are labeled public and synthetic cases, not a sample of anyone's real bundle. The [Inkling 2 Mini round](../b70-inkling2-mini-2026-11-24/README.md) used another card, server and AKM version, so it is not a matched comparison. The [NemoChonk round](../b70-nemochonk-2026-12-28/README.md) ran five of these suites on the same inputs, with another card and server. Retrieval-only evals do not measure these models and were not run.
 
 ## Reproduce
 
