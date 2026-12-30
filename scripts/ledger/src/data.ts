@@ -169,7 +169,7 @@ export function presentRun(input: RunInput): LedgerRun | null {
             .join(" + ");
     model = `No LLM · ${mode || text(s.mode) || "retrieval"}`;
   }
-  if (model.includes("qwen3.8-27b"))
+  if (model.includes("qwen3.8-27b") && !model.includes("gsq-rco"))
     notes.push("The model was served from a pool. The reports do not identify a fixed quantization or GPU allocation for each run.");
   const measurement = text(at(s, "manifest.collector.version")) || "Unspecified";
   const reportPath = input.path.split("/").map(encodeURIComponent).join("/");
